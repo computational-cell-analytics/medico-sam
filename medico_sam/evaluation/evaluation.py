@@ -165,7 +165,7 @@ def run_evaluation_for_iterative_prompting_per_semantic_class(
         # If the results have been computed already, it's not needed to re-run it again.
         if os.path.exists(csv_path):
             print(pd.read_csv(csv_path))
-            return
+            continue
 
         list_of_results = []
         prediction_folders = natsorted(glob(os.path.join(prediction_root, "iteration*")))

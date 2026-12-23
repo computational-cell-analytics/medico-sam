@@ -19,7 +19,7 @@ def run_annotator_with_finetuned_model():
     model_type = "vit_b"  # We finetune a vit_b in the example script.
 
     # Run the 2d annotator with the custom model.
-    annotator_2d(im, model_type=model_type, checkpoint=checkpoint)
+    annotator_2d(im, model_type=model_type, checkpoint_path=checkpoint)
 
 
 if __name__ == "__main__":

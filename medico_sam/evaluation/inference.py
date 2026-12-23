@@ -117,6 +117,7 @@ def run_inference_with_iterative_prompting_per_semantic_class(
 #
 
 
+@torch.no_grad()
 def _run_semantic_segmentation_for_image(
     model: nn.Module,
     image: np.ndarray,
@@ -130,7 +131,7 @@ def _run_semantic_segmentation_for_image(
     else:
         image = image[None, None]
 
-    image = torch.from_numpy(image).to("cuda")  # NOTE: I hard-code the device here because I am lazy.
+    image = torch.from_numpy(image).to(next(model.parameters()).device)
 
     outputs = model(image)
 

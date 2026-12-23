@@ -80,7 +80,7 @@ def models():
         "vit_l": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth",
         "vit_h": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth",
         # The MedicoSAM models:
-        "vit_b_medical_imaging": "https://owncloud.gwdg.de/index.php/s/f5Ol4FrjPQWfjUF/download",
+        "vit_b_medical_imaging": "https://huggingface.co/computational-cell-analytics/medico-sam/resolve/2026.12/vit_b_medical_imaging.pt",  # noqa
     }
 
     models = pooch.create(
@@ -201,6 +201,7 @@ def get_semantic_sam_model(
         model = get_unetr(
             image_encoder=predictor.model.image_encoder,
             decoder_state=decoder_state,
+            device=device,
             out_channels=num_classes,
             flexible_load_checkpoint=True,
             final_activation=None,
@@ -219,7 +220,7 @@ def get_semantic_sam_model(
 
         # Fetch the decoder_state, if available.
         if checkpoint_path is None:
-            state = {}
+            _, state = get_sam_model(model_type=model_type, device=device, return_state=True)
         else:
             state, _ = _load_checkpoint(checkpoint_path=checkpoint_path)
 

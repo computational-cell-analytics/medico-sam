@@ -22,11 +22,13 @@ To create the environment and install `medico_sam` into it follow these steps:
 4. Activate the environment: `conda activate medico-sam`
 5. Install `medico_sam`: `pip install -e .`
 
+> NOTE: `medico_sam` requires `micro_sam` 1.x and does not support μSAM2. Use a separate environment for `medico_sam` if you also use μSAM2.
+
 ## Download Model Checkpoints
 
-You can find the model checkpoints at: https://owncloud.gwdg.de/index.php/s/f5Ol4FrjPQWfjUF
+You can find the model checkpoints on Hugging Face: https://huggingface.co/computational-cell-analytics/medico-sam
 
-Download it via terminal using: `wget https://owncloud.gwdg.de/index.php/s/f5Ol4FrjPQWfjUF/download -O vit_b_medicosam.pt`.
+Download it via terminal using: `wget https://huggingface.co/computational-cell-analytics/medico-sam/resolve/main/vit_b_medical_imaging.pt -O vit_b_medicosam.pt`.
 
 ## Tool Usage for Interactive Annotation
 
@@ -39,5 +41,5 @@ If you are using this repository in your research please cite:
 
 - our [paper](https://doi.org/10.1109/TMI.2025.3644811) (now published in IEEE Transactions in Medical Imaging!)
 - our [preprint](https://doi.org/10.48550/arXiv.2501.11734).
-- the [Segment Anything fo Microscopy](https://www.nature.com/articles/s41592-024-02580-4) publication.
+- the [Segment Anything for Microscopy](https://www.nature.com/articles/s41592-024-02580-4) publication.
 - and the original [Segment Anything](https://arxiv.org/abs/2304.02643) publication.

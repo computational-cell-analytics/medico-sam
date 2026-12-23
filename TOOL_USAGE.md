@@ -7,10 +7,10 @@
 - When installing the `medico_sam` library, you will have access to `micro-sam` without any further installation.
 - In terminal, open `napari`.
 - Go to the top `Plugins` menu -> `Segment Anything for Microscopy` -> choice of annotator (`Annotator 2d` for annotating 2d images and `Annotator 3d` for annotating 3d images)
-- Provide the filepath to downloaded model checkpoints to `Embedding Settings` drop-down -> `custom weights path` and start annotating your images.
+- Select the `Medical Imaging` model with the size `base` in the annotator and start annotating your images. The model is downloaded automatically.
 - Visit the documentation for more details on annotation workflows.
 
-> NOTE: We plan to integrate our model with `micro-sam` soon!
+> NOTE: This requires `micro-sam` 1.x. The annotation tools of μSAM2 do not support our model.
 
 ### 2. [`napari-sam`](https://github.com/MIC-DKFZ/napari-sam) (napari-based annotation tool):
 
@@ -18,7 +18,7 @@
 
 - Install `napari-sam` from source by following the installation instructions [here](https://github.com/MIC-DKFZ/napari-sam?tab=readme-ov-file#installation).
 - Add the model filepaths and name for the model to the dictionary located at line: https://github.com/MIC-DKFZ/napari-sam/blob/main/src/napari_sam/_widget.py#L43-L49 (see below mentioned example detailing the updates)
-- Visit the documentation for mroe details on annotation workflows.
+- Visit the documentation for more details on annotation workflows.
 
 The dictionary after changes should look like:
 ```python

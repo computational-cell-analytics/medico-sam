@@ -11,9 +11,9 @@ setup(
     name='medico_sam',
     version=__version__,
     description='MedicoSAM: Segment Anything for Biomedical Images',
-    author=['Anwai Archit', 'Constantin Pape'],
+    author='Anwai Archit, Constantin Pape',
     url='https://user.informatik.uni-goettingen.de/~pape41/',
     packages=find_packages(include=['medico_sam', 'medico_sam.*']),
     license="MIT",
-    install_requires=["micro_sam>=1.8.1"],
+    install_requires=["micro_sam>=1.8.1,<2"],
 )
