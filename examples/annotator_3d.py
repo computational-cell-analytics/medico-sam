@@ -11,10 +11,10 @@ from medico_sam.sample_data import fetch_ct_example_data
 DATA_CACHE = os.path.join(get_cache_directory(), "sample_data")
 
 
-def osic_pulmofib_annotator(use_finetuned_model):
-    """Run the 3d annotator for an example image from the OSIC PulmoFib dataset.
+def lidc_idri_annotator(use_finetuned_model):
+    """Run the 3d annotator for an example image from the LIDC-IDRI dataset.
 
-    See https://www.kaggle.com/c/osic-pulmonary-fibrosis-progression/data for details on the data.
+    See https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX for details on the data.
     """
     example_data = fetch_ct_example_data(DATA_CACHE)
     image = read_image(example_data)
@@ -31,8 +31,8 @@ def main():
     # Whether to use the fine-tuned SAM model for medical imaging data.
     use_finetuned_model = True
 
-    # 2d annotator for osic-pulmofib data
-    osic_pulmofib_annotator(use_finetuned_model)
+    # 3d annotator for the LIDC-IDRI data
+    lidc_idri_annotator(use_finetuned_model)
 
 
 if __name__ == "__main__":

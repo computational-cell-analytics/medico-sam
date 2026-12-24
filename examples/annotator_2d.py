@@ -11,10 +11,10 @@ from medico_sam.sample_data import fetch_dermoscopy_example_data
 DATA_CACHE = os.path.join(get_cache_directory(), "sample_data")
 
 
-def uwaterloo_skin_annotator(use_finetuned_model):
-    """Run the 2d annotator for an example image from the UWaterloo Skin dataset.
+def isic_skin_annotator(use_finetuned_model):
+    """Run the 2d annotator for an example image from the ISIC Archive.
 
-    See https://uwaterloo.ca/vision-image-processing-lab/research-demos/skin-cancer-detection for details on the data.
+    See https://www.isic-archive.com for details on the data.
     """
     example_data = fetch_dermoscopy_example_data(DATA_CACHE)
     image = read_image(example_data)
@@ -31,8 +31,8 @@ def main():
     # Whether to use the fine-tuned SAM model for medical imaging data.
     use_finetuned_model = True
 
-    # 2d annotator for uwaterloo-skin data
-    uwaterloo_skin_annotator(use_finetuned_model)
+    # 2d annotator for the skin lesion image
+    isic_skin_annotator(use_finetuned_model)
 
 
 if __name__ == "__main__":
