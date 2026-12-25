@@ -15,5 +15,5 @@ setup(
     url='https://user.informatik.uni-goettingen.de/~pape41/',
     packages=find_packages(include=['medico_sam', 'medico_sam.*']),
     license="MIT",
-    install_requires=["micro_sam>=1.8.1,<2"],
+    install_requires=["micro_sam>=1.9.2,<2"],
 )
